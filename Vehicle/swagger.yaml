@@ -1,52 +1,258 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/Vehicle/swagger.yaml
+info:
+  title: Vehicle
+  description: This entity models a particular vehicle model, including all properties which are common to multiple vehicle instances belonging to such model.
+  version: 0.2.4
+externalDocs:
+  description: Vehicle data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/Vehicle
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getVehicleEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Vehicle
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Vehicle'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/Vehicle/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Vehicle:vehicle:WasteManagement:1
+                    type: Vehicle
+                    areaServed: Centro
+                    battery: 0.81
+                    bearing: 43
+                    cargoWeight: 314
+                    category:
+                    - municipalServices
+                    currentTripCount: 1
+                    deviceBatteryStatus: connected
+                    deviceSimNumber: '9942142573'
+                    emergencyVehicleType: ambulance
+                    fuelEfficiency: 13
+                    fuelFilled: 6
+                    fuelType: Petrol
+                    ignitionStatus: true
+                    license_plate: KA052134
+                    location:
+                      coordinates:
+                      - -3.164485591715449
+                      - 40.62785133667262
+                      type: Point
+                    municipalityInfo:
+                      district: Bangalore Urban
+                      ulbName: BMC
+                      cityId: '23'
+                      wardId: '23'
+                      stateName: Karnataka
+                      cityName: Bangalore
+                      zoneName: South
+                      wardName: Bangalore Urban
+                      zoneId: '2'
+                      wardNum: 4
+                    name: C Recogida 1
+                    observationDateTime: '2021-03-11T15:51:02+05:30'
+                    refVehicleModel: urn:ngsi-ld:VehicleModel:vehiclemodel:econic
+                    reportId: '21645'
+                    serviceOnDuty: false
+                    serviceProvided:
+                    - garbageCollection
+                    - wasteContainerCleaning
+                    serviceStatus: onRoute
+                    speed: 50
+                    tripNetWeightCollected: 12
+                    vehicleAltitude: '600'
+                    vehiclePlateIdentifier: 3456ABC
+                    vehicleRunningStatus: running
+                    vehicleTrackerDevice: Installed
+                    vehicleType: lorry
+                    wardId: '4'
+                    wardName: Kempegowda Ward
+                    zoneName: South Zone
+                    leasingInfo:
+                      leasingType: Operating Lease
+                      leasingStartDate: '2025-06-01T00:00:00.000Z'
+                      leasingEndDate: '2029-06-01T00:00:00.000Z'
+                      monthlyLeaseCost: 525
+                      allowedAnnualDistance: 20000
+                      allowedDistanceUnit: kilometer
+                      excessDistanceCost: 1
+                      leasingProvider: Municipality Leasing A/S
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Transportation/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/Vehicle/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Vehicle:vehicle:WasteManagement:1
+                    type: Vehicle
+                    areaServed:
+                      type: Property
+                      value: Centro
+                    battery:
+                      type: Property
+                      value: 0.81
+                      observedAt: '2021-03-11T15:51:02+05:30'
+                    bearing:
+                      type: Property
+                      value: 43
+                    cargoWeight:
+                      type: Property
+                      value: 314
+                    category:
+                      type: Property
+                      value:
+                      - municipalServices
+                    currentTripCount:
+                      type: Property
+                      value: 1
+                    deviceBatteryStatus:
+                      type: Property
+                      value: Connected
+                    deviceSimNumber:
+                      type: Property
+                      value: '9942142573'
+                    emergencyVehicleType:
+                      type: Property
+                      value: ambulance
+                    fuelEfficiency:
+                      type: Property
+                      value: 13
+                    fuelFilled:
+                      type: Property
+                      value: 6
+                    fuelType:
+                      type: Property
+                      value: Petrol
+                    ignitionStatus:
+                      type: Property
+                      value: true
+                    license_plate:
+                      type: Property
+                      value: KA052134
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.164485591715449
+                        - 40.62785133667262
+                      observedAt: '2018-09-27T12:00:00Z'
+                    municipalityInfo:
+                      type: Property
+                      value:
+                        district: Bangalore Urban
+                        ulbName: BMC
+                        cityId: '23'
+                        wardId: '23'
+                        stateName: Karnataka
+                        cityName: Bangalore
+                        zoneName: South
+                        wardName: Bangalore Urban
+                        zoneId: '2'
+                        wardNum: 4
+                    name:
+                      type: Property
+                      value: C Recogida 1
+                    observationDateTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-03-11T15:51:02+05:30'
+                    refVehicleModel:
+                      type: Relationship
+                      object: urn:ngsi-ld:VehicleModel:vehiclemodel:econic
+                    reportId:
+                      type: Property
+                      value: '21645'
+                    serviceOnDuty:
+                      type: Property
+                      value: false
+                    serviceProvided:
+                      type: Property
+                      value:
+                      - garbageCollection
+                      - wasteContainerCleaning
+                    serviceStatus:
+                      type: Property
+                      value: onRoute
+                    speed:
+                      type: Property
+                      value: 50
+                      observedAt: '2018-09-27T12:00:00Z'
+                    tripNetWeightCollected:
+                      type: Property
+                      value: 12
+                    vehicleAltitude:
+                      type: Property
+                      value: 600
+                    vehiclePlateIdentifier:
+                      type: Property
+                      value: 3456ABC
+                    vehicleRunningStatus:
+                      type: Property
+                      value: running
+                    vehicleTrackerDevice:
+                      type: Property
+                      value: Installed
+                    vehicleType:
+                      type: Property
+                      value: lorry
+                    wardId:
+                      type: Property
+                      value: '4'
+                    wardName:
+                      type: Property
+                      value: Kempegowda Ward
+                    zoneName:
+                      type: Property
+                      value: South Zone
+                    leasingInfo:
+                      type: Property
+                      value:
+                        leasingType: Operating Lease
+                        leasingStartDate: '2025-06-01T00:00:00.000Z'
+                        leasingEndDate: '2029-06-01T00:00:00.000Z'
+                        monthlyLeaseCost: 525
+                        allowedAnnualDistance: 20000
+                        allowedDistanceUnit: kilometer
+                        excessDistanceCost: 1
+                        leasingProvider: Municipality Leasing A/S
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Transportation/context.jsonld
 components:
   schemas:
     Vehicle:
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/Vehicle/model.yaml#Vehicle"
-info:
-  description: |
-    This entity models a particular vehicle model, including all properties which are common to multiple vehicle instances belonging to such model.
-  title: Vehicle
-  version: "0.2.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Vehicle
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/Vehicle/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/Vehicle/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/Vehicle/model.yaml#/Vehicle

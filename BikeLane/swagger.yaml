@@ -1,52 +1,152 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BikeLane: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/BikeLane/model.yaml#/BikeLane"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/BikeLane/swagger.yaml
 info:
-  description:  |
-    A generic bike lane schema
   title: BikeLane
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BikeLane
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/BikeLane/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/BikeLane/examples/example-normalized.jsonld"
+  description: A generic bike lane schema
+  version: 0.0.1
+externalDocs:
+  description: BikeLane data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/BikeLane
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBikeLaneEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BikeLane
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BikeLane'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/BikeLane/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BikeLane:BikeLane-AveMed-Benidorm-123456
+                    type: BikeLane
+                    address:
+                      streetAddress: 37 Avenida del Mediterráneo
+                      addressCountry: ES
+                      addressLocality: Benidorm
+                    dataProvider: LaneSensor-12345
+                    dateObserved: '2021-02-20T06:45:00Z'
+                    description: Información del carril bici
+                    laneLength: 150
+                    laneOccupancy: 7
+                    laneWidth: 2
+                    location:
+                      coordinates:
+                      - -8.768460000000001
+                      - 42.60214472222222
+                      type: Point
+                    name: Carril bici - Avenida del Mediterráneo
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/BikeLane/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BikeLane:BikeLane-AveMed-Benidorm-123456
+                    type: BikeLane
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: 37 Avenida del Mediterráneo
+                        addressLocality: Benidorm
+                        addressRegion: Valencia
+                        addressCountry: ES
+                        postalCode: ''
+                        postOfficeBoxNumber: ''
+                        areaServed: ''
+                    alternateName:
+                      type: Property
+                      value: ''
+                    areaServed:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: ''
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-20T06:45:00Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-20T06:45:00Z'
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-20T06:45:00Z'
+                    description:
+                      type: Property
+                      value: Información del carril bici
+                    laneLength:
+                      type: Property
+                      value: 150
+                    laneOccupancy:
+                      type: Property
+                      value: 7
+                    laneWidth:
+                      type: Property
+                      value: 2
+                    location:
+                      type: Property
+                      value:
+                        type: Point
+                        coordinates:
+                        - -8.768460000000001
+                        - 42.60214472222222
+                    name:
+                      type: Property
+                      value: Carril bici - Avenida del Mediterráneo
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BikeLanes:items:DFIF:70960066
+                      - urn:ngsi-ld:BikeLanes:items:VPLZ:20892051
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:BikeLanes:items:VZIJ:73053519
+                      - urn:ngsi-ld:BikeLanes:items:LZML:32924944
+                    source:
+                      type: Property
+                      value: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    BikeLane:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/BikeLane/model.yaml#/BikeLane

@@ -1,52 +1,101 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    VehicleModel: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/VehicleModel/model.yaml#/VehicleModel"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/VehicleModel/swagger.yaml
 info:
-  description:  |
-    This entity models a particular vehicle model, including all properties which are common to multiple vehicle instances belonging to such model.
   title: VehicleModel
-  version: "0.0.3"
-openapi: "3.0.0"
-
+  description: This entity models a particular vehicle model, including all properties which are common to multiple vehicle instances belonging to such model.
+  version: 0.0.3
+externalDocs:
+  description: VehicleModel data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/VehicleModel
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getVehicleModelEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - VehicleModel
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - VehicleModel
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/VehicleModel'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/VehicleModel/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/VehicleModel/examples/example.json"
+                  - id: urn:ngsi-ld:VehicleModel:vehiclemodel:buzz
+                    type: VehicleModel
+                    name: VW-IDBuzz
+                    brandName: Volkswagen
+                    modelName: ID. Buzz
+                    manufacturerName: Volkswagen
+                    vehicleType: car
+                    fuelType: electric
+                    fuelConsumption: 20.7
+                    tractionBatteryCapacity: 79
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/VehicleModel/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/VehicleModel/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:VehicleModel:vehiclemodel:buzz
+                    type: VehicleModel
+                    name:
+                      type: Property
+                      value: VW-IDBuzz
+                    brandName:
+                      type: Property
+                      value: Volkswagen
+                    modelName:
+                      type: Property
+                      value: ID. Buzz
+                    manufacturerName:
+                      type: Property
+                      value: Volkswagen
+                    vehicleType:
+                      type: Property
+                      value: car
+                    fuelType:
+                      type: Property
+                      value: electric
+                    fuelConsumption:
+                      type: Property
+                      value: 20.7
+                    tractionBatteryCapacity:
+                      type: Property
+                      value: 79
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    VehicleModel:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/VehicleModel/model.yaml#/VehicleModel

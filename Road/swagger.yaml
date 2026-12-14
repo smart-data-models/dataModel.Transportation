@@ -1,52 +1,101 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Road: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/Road/model.yaml#/Road"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/Road/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised geographic and contextual description of a road.
   title: Road
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Road
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/Road/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/Road/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised geographic and contextual description of a road.
+  version: 0.0.1
+externalDocs:
+  description: Road data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/Road
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getRoadEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Road
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Road'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/Road/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Road:Spain-Road-A62
+                    type: Road
+                    alternateName: E-80
+                    description: Autovía de Castilla
+                    length: 355
+                    name: A-62
+                    refRoadSegment:
+                    - urn:ngsi-ld:RoadSegment:Spain-RoadSegment-A62-0-355-forwards
+                    - urn:ngsi-ld:RoadSegment:Spain-RoadSegment-A62-0-355-backwards
+                    responsible: Ministerio de Fomento - Gobierno de España
+                    roadClass: motorway
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/Road/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Road:Spain-Road-A62
+                    type: Road
+                    alternateName:
+                      type: Property
+                      value: E-80
+                    description:
+                      type: Property
+                      value: Autovía de Castilla
+                    length:
+                      type: Property
+                      value: 355
+                    name:
+                      type: Property
+                      value: A-62
+                    refRoadSegment:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:RoadSegment:Spain-RoadSegment-A62-0-355-forwards
+                      - urn:ngsi-ld:RoadSegment:Spain-RoadSegment-A62-0-355-backwards
+                    responsible:
+                      type: Property
+                      value: Ministerio de Fomento - Gobierno de España
+                    roadClass:
+                      type: Property
+                      value: motorway
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    Road:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/Road/model.yaml#/Road

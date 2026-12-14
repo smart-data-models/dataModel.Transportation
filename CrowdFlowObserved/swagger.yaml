@@ -1,52 +1,129 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CrowdFlowObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/CrowdFlowObserved/model.yaml#/CrowdFlowObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/CrowdFlowObserved/swagger.yaml
 info:
-  description:  |
-    CrowdFlowObserved
   title: CrowdFlowObserved
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CrowdFlowObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/CrowdFlowObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/CrowdFlowObserved/examples/example-normalized.jsonld"
+  description: CrowdFlowObserved
+  version: 0.0.3
+externalDocs:
+  description: CrowdFlowObserved data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/CrowdFlowObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCrowdFlowObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CrowdFlowObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CrowdFlowObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/CrowdFlowObserved/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CrowdFlowObserved:Valladolid_1
+                    type: CrowdFlowObserved
+                    averageHeadwayTime: 5
+                    congested: false
+                    dateObserved: 2018-08-07T11:10:00/2018-08-07T11:15:00
+                    dateObservedFrom: '2018-08-07T11:10:00Z'
+                    dateObservedTo: '2018-08-07T11:15:00Z'
+                    direction: inbound
+                    location:
+                      coordinates:
+                      - - -4.73735395519672
+                        - 41.6538181849672
+                      - - -4.73414858659993
+                        - 41.6600594193478
+                      - - -4.73447575302641
+                        - 41.659585195093
+                      type: LineString
+                    peopleCount: 100
+                    peopleCountTowards: 50
+                    peopleCountAway: 50
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/CrowdFlowObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CrowdFlowObserved:Valladolid_1
+                    type: CrowdFlowObserved
+                    averageHeadwayTime:
+                      type: Property
+                      value: 5
+                    congested:
+                      type: Property
+                      value: false
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-08-07T11:10:00'
+                    dateObservedFrom:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-08-07T11:10:00Z'
+                    dateObservedTo:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-08-07T11:15:00Z'
+                    direction:
+                      type: Property
+                      value: inbound
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: LineString
+                        coordinates:
+                        - - -4.73735395519672
+                          - 41.6538181849672
+                        - - -4.73414858659993
+                          - 41.6600594193478
+                        - - -4.73447575302641
+                          - 41.659585195093
+                    peopleCount:
+                      type: Property
+                      value: 100
+                    peopleCountTowards:
+                      type: Property
+                      value: 50
+                    peopleCountAway:
+                      type: Property
+                      value: 50
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    CrowdFlowObserved:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/CrowdFlowObserved/model.yaml#/CrowdFlowObserved

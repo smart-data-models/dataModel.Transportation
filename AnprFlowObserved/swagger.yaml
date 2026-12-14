@@ -1,52 +1,152 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AnprFlowObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/AnprFlowObserved/model.yaml#/AnprFlowObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/AnprFlowObserved/swagger.yaml
 info:
-  description:  |
-    The data model represents an observation linked to the passing of a vehicle at a certain location and at a given time. This Data Model is based on the [dataModel.Transportation/ItemFlowObserved], extended with ANPR specific properties and links to the observation images.
   title: AnprFlowObserved
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AnprFlowObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/AnprFlowObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/AnprFlowObserved/examples/example-normalized.jsonld"
+  description: The data model represents an observation linked to the passing of a vehicle at a certain location and at a given time. This Data Model is based on the [dataModel.Transportation/ItemFlowObserved], extended with ANPR specific properties and links to the observation images.
+  version: 0.0.3
+externalDocs:
+  description: AnprFlowObserved data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/AnprFlowObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAnprFlowObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AnprFlowObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AnprFlowObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/AnprFlowObserved/examples/example.jsonld'
+                  value:
+                  - id: anprFlowObserved:LEZ-Noorderlaan
+                    type: AnprFlowObserved
+                    address:
+                      addressCountry: BE
+                      addressLocality: Antwerp
+                      streetAddress: Noorderlaan
+                    dateObserved: '2022-09-01T16:30:00Z'
+                    dateReceived: '2022-09-01T16:35:00Z'
+                    observedBy: ANPR1_Noorderlaan
+                    laneId: ABC123
+                    areaServed: Antwerp
+                    zonesServed:
+                    - Antwerp
+                    vehiclePlateNotRead: false
+                    observedVehicle:
+                      direction: towards
+                      speed: 50
+                      brand:
+                        name: Audi
+                        confidence: 0.97
+                      model:
+                        name: A3
+                        confidence: 0.98
+                      color:
+                        name: black
+                        confidence: 0.95
+                      country:
+                        code: BE
+                        confidence: 0.95
+                      licensePlate:
+                        identifier: 1-ABC-123
+                        confidence: 0.96
+                      plateColor:
+                        name: white
+                        confidence: 0.95
+                    location:
+                      type: Point
+                      coordinates:
+                      - -56.6404505
+                      - 168.370658
+                    refImages:
+                    - contentType: image/jpg
+                      imageType: anpr
+                      url: urn:ngsi-ld:ANPR:items:123
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/AnprFlowObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: anprFlowObserved:LEZ-Noorderlaan
+                    type: AnprFlowObserved
+                    address:
+                      type: Property
+                      value:
+                        addressCountry: BE
+                        addressLocality: Antwerp
+                        streetAddress: Noorderlaan
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-09-01T16:30:00Z'
+                    laneId:
+                      type: Property
+                      value: ABC123
+                    areaServed:
+                      type: Property
+                      value: Antwerp
+                    zonesServed:
+                      type: Property
+                      value:
+                        type: string
+                        coordinates:
+                        - Antwerp
+                    vehiclePlateNotRead:
+                      type: Property
+                      value: false
+                    observedVehicle:
+                      type: Property
+                      value:
+                        direction: towards
+                        speed: 50
+                        brand: Audi
+                        model: A3
+                        color: black
+                        country: BE
+                        licensePlate: 1-ABC-123
+                        plateColor: white
+                    refImages:
+                      type: Property
+                      value:
+                      - type: s3://bucket/object-xxx-plate
+                        contentType: image/jpg
+                        imageType: anpr
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    AnprFlowObserved:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/AnprFlowObserved/model.yaml#/AnprFlowObserved

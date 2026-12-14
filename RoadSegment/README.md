@@ -7,7 +7,7 @@ Version: 0.4.1
 This entity contains a harmonised geographic and contextual description of a road segment. A collection of road segments are used to describe a Road.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Transportation/RoadSegment/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Transportation/RoadSegment/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Transportation/blob/master/RoadSegment/doc/spec.md)
 

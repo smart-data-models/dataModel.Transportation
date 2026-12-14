@@ -93,7 +93,7 @@ RestrictedTrafficArea:
         type: string
       minItems: 1
       type: array
-      uniqueItems: yes
+      uniqueItems: true
       x-ngsi:
         type: Property
     dataProvider:
@@ -378,7 +378,7 @@ RestrictedTrafficArea:
         type: string
       minItems: 1
       type: array
-      uniqueItems: yes
+      uniqueItems: true
       x-ngsi:
         type: Property
     owner:
@@ -454,7 +454,7 @@ RestrictedTrafficArea:
         type: string
       minItems: 1
       type: array
-      uniqueItems: yes
+      uniqueItems: true
       x-ngsi:
         type: Property
     seeAlso:

@@ -1,52 +1,93 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    SpecialRestriction: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/SpecialRestriction/model.yaml#/SpecialRestriction"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/SpecialRestriction/swagger.yaml
 info:
-  description:  |
-    A Special Restriction represents a particular case that specialise restriction reported in a Restricted Traffic Areas; for instance it could describe particular restrictions applied to specific kind vehicles
   title: SpecialRestriction
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - SpecialRestriction
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/SpecialRestriction/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/SpecialRestriction/examples/example-normalized.jsonld"
+  description: A Special Restriction represents a particular case that specialise restriction reported in a Restricted Traffic Areas; for instance it could describe particular restrictions applied to specific kind vehicles
+  version: 0.0.1
+externalDocs:
+  description: SpecialRestriction data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/SpecialRestriction
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSpecialRestrictionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - SpecialRestriction
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/SpecialRestriction'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/SpecialRestriction/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RestrictedTrafficArea:Milan:SpecialRestriction:GeoJson:ds51-1
+                    type: SpecialRestriction
+                    name: Corso Concordia Area
+                    notAllowedVehicleType:
+                    - dieselCarEuro0
+                    - petrolCarEuro0
+                    refRestrictedTrafficArea: urn:ngsi-ld:SpecialRestriction:RestrictedTrafficArea:Milan:GeoJson:ds51-1
+                    refVehicleModel:
+                    - vehicle:VehicleModel:modelName-1
+                    restrictionValidityHours: Tu,Th 16:00-20:00
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/SpecialRestriction/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RestrictedTrafficArea:Milan:SpecialRestriction:GeoJson:ds51-1
+                    type: SpecialRestriction
+                    name:
+                      type: string
+                      value: Corso Concordia Area
+                    notAllowedVehicleType:
+                      type: array
+                      value:
+                      - dieselCarEuro0
+                      - petrolCarEuro0
+                    refVehicleModel:
+                      type: array
+                      value:
+                      - vehicle:VehicleModel:modelName-1
+                    refRestrictedTrafficArea:
+                      type: string
+                      value: urn:ngsi-ld:SpecialRestriction:RestrictedTrafficArea:Milan:GeoJson:ds51-1
+                    restrictionValidityHours:
+                      type: string
+                      value: Tu,Th 16:00-20:00
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    SpecialRestriction:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/SpecialRestriction/model.yaml#/SpecialRestriction

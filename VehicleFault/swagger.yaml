@@ -1,52 +1,119 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    VehicleFault: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/VehicleFault/model.yaml#/VehicleFault"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/VehicleFault/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a Vehicle Fault. This entity is primarily associated with the Automotive vertical segment but might also be relevant to Industry, Smart City, Agriculture and related IoT applications.
   title: VehicleFault
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - VehicleFault
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/VehicleFault/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/VehicleFault/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a Vehicle Fault. This entity is primarily associated with the Automotive vertical segment but might also be relevant to Industry, Smart City, Agriculture and related IoT applications.
+  version: 0.0.1
+externalDocs:
+  description: VehicleFault data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/VehicleFault
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getVehicleFaultEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - VehicleFault
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/VehicleFault'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/VehicleFault/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:VehicleFault:4939200a-5ef5-4266-8c91-1f82ad3b543b
+                    type: VehicleFault
+                    dataProvider: https://provider.example.com
+                    dtCode: EMERG-1234-a
+                    eventType: emergency
+                    faultLog: Emergency stop. Fault with engine
+                    location:
+                      type: Point
+                      coordinates:
+                      - -104.99404
+                      - 39.75621
+                    observedAt: '2017-05-04T10:18:16Z'
+                    processingType: systemHandled
+                    resolvedAt: '2017-05-04T10:18:16Z'
+                    source: https://source.example.com
+                    vehicle: urn:ngsi-ld:Vehicle:1fa179a6-b507-4857-ad72-eb5513ef05c6
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Transportation/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/VehicleFault/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:VehicleFault:4939200a-5ef5-4266-8c91-1f82ad3b543b
+                    type: VehicleFault
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    dtCode:
+                      type: Property
+                      value: EMERG-1234-a
+                    eventType:
+                      type: Property
+                      value: emergency
+                    faultLog:
+                      type: Property
+                      value: Emergency stop. Fault with engine
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -104.99404
+                        - 39.75621
+                    observedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-05-04T10:18:16Z'
+                    processingType:
+                      type: Property
+                      value: systemHandled
+                    resolvedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-05-04T10:18:16Z'
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    vehicle:
+                      type: Relationship
+                      object: urn:ngsi-ld:Vehicle:1fa179a6-b507-4857-ad72-eb5513ef05c6
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Transportation/context.jsonld
+components:
+  schemas:
+    VehicleFault:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/VehicleFault/model.yaml#/VehicleFault
