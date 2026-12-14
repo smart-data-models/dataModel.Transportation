@@ -94,7 +94,7 @@ RestrictionException:
         type: string
       minItems: 1
       type: array
-      uniqueItems: yes
+      uniqueItems: true
       x-ngsi:
         type: Property
     alternateName:

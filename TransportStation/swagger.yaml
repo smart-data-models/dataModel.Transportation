@@ -1,52 +1,380 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TransportStation: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/TransportStation/model.yaml#/TransportStation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/TransportStation/swagger.yaml
 info:
-  description:  |
-    The data model is a general description of urban stations (Metro, Bus, Tram, Heliport, ...) according to the GFTS standard https://developers.google.com/transit/gtfs/reference/#stopstxt, as well the detailed description of these (means of access, platform, assistance, ...).
   title: TransportStation
-  version: "0.1.5"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TransportStation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/TransportStation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/TransportStation/examples/example-normalized.jsonld"
+  description: The data model is a general description of urban stations (Metro, Bus, Tram, Heliport, ...) according to the GFTS standard https://developers.google.com/transit/gtfs/reference/#stopstxt, as well the detailed description of these (means of access, platform, assistance, ...).
+  version: 0.1.5
+externalDocs:
+  description: TransportStation data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/TransportStation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTransportStationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TransportStation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TransportStation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/TransportStation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Station:Station:MNCA-STram-L02-AP-T2
+                    type: TransportStation
+                    address:
+                      addressCountry: FR
+                      addressLocality: Nice
+                      streetAddress: Airport - Terminal 2 - Door A2
+                    alternateName: Nice - Tramway Station Description - L02-AP-T2
+                    architect: Nice Architecture
+                    areaServed: Nice Airport
+                    commissioningDate: '2018-09-15'
+                    constructionDate: '2016-19-08'
+                    contactPoint:
+                      url: uri:ngsi:www.lignesdazur.com
+                    contractingAuthority: MNCA - Metropole Nice Cote d Azur
+                    contractingCompagny: Regie Ligne dAzur
+                    currencyAccepted:
+                    - EUR
+                    dateLastReported: '2020-03-17T08:45:00Z'
+                    dateObserved: '2020-03-17T08:45:00Z'
+                    description: Description and services provided in the station
+                    dimension:
+                      length: 300
+                      width: 25
+                      thickness: 6.35
+                    'featuredArtist ':
+                    - Leopold
+                    - De Renaiss
+                    instalationMode: ground
+                    inventory:
+                      nbOfIOPoint: 2
+                      nbOfLane: 1
+                      nbOfPlatform: 1
+                      PlatformType:
+                      - lateral
+                    levelId: 0
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.66481
+                      - 7.196545
+                    locationType: 1
+                    name: NCE-Tram-Station-L02-AP-T2
+                    openingHoursSpecification:
+                    - dayOfWeek: Monday
+                      opens: 07:00:00
+                      closes: '22:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Tuesday
+                      opens: 07:00:00
+                      closes: '22:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Wednesday
+                      opens: 07:00:00
+                      closes: '22:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Thursday
+                      opens: 07:00:00
+                      closes: '22:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Friday
+                      opens: 07:00:00
+                      closes: '22:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Saturday
+                      opens: 08:00:00
+                      closes: '23:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: Sunday
+                      opens: 08:30:00
+                      closes: '21:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    - dayOfWeek: PublicHolidays
+                      opens: 08:30:00
+                      closes: '21:00:00'
+                      validFrom: '2021-01-01T00:00:00'
+                      validThrough: '2021-12-31T23:59:59'
+                    owner:
+                    - uri:ngsi:StreetRetail
+                    paymentAccepted:
+                    - Cash
+                    - CreditCard
+                    seeAlso: http://tramway.nice.fr/wp-content/uploads/2019/10/BD_pocket_plan_MAJ03_2019_20082019.pdf
+                    services:
+                      purchaseDevice: true
+                      interactiveDevice: true
+                      timetableDevice: true
+                      voiceDevice: true
+                      informationBoardDevice: true
+                      messageDevice: false
+                      shelters: true
+                      restBench: false
+                      emergencyPhone: false
+                      videoSurveillance: true
+                      defibrillator: false
+                      wheelChairAccessible: true
+                    stationConnected:
+                    - stationType: tram
+                      linesConnected:
+                      - Tram 2 - CADAM / Nikaia
+                      - Tram 3 - Saint Isidore / Stade Allianz Riviera
+                    - stationType: train
+                      linesConnected:
+                      - Gare SNCF Nice Saint Augustin (600m)
+                    - stationType: bus
+                      linesConnected:
+                      - L20 - Giono / Les Pugets
+                      - L20 - Centre Commercial St Isidore
+                      - L21 - Le Gui / Polygone Riviera
+                      - L54 - Centre Commercial Cap 3000 - St Jeannet
+                      - L90 - La Bolline
+                      - 91 Auron
+                      - L92 - Isola 2000
+                    stationType:
+                    - tram
+                    webSite: https://tramway.nice.fr/Plan-Station-L02-AP-T2.pdf
+                    wheelChairAccessible: 1
+                    zoneId: B
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/TransportStation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Station:Station:MNCA-STram-L02-AP-T2
+                    type: TransportStation
+                    name:
+                      type: Property
+                      value: NCE-Tram-Station-L02-AP-T2
+                    alternateName:
+                      type: Property
+                      value: Nice - Tramway Station Description - L02-AP-T2
+                    description:
+                      type: Property
+                      value: Description and services provided in the station
+                    seeAlso:
+                      type: Property
+                      value: http://tramway.nice.fr/wp-content/uploads/2019/10/BD_pocket_plan_MAJ03_2019_20082019.pdf
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.66481
+                        - 7.196545
+                    address:
+                      type: Property
+                      value:
+                        addressCountry: FR
+                        addressLocality: Nice
+                        streetAddress: Airport - Terminal 2 - Door A2
+                    areaServed:
+                      type: Property
+                      value: Nice Airport
+                    dateLastReported:
+                      type: DateTime
+                      value: '2020-03-17T08:45:00Z'
+                    stationType:
+                      type: Property
+                      value:
+                      - tram
+                    locationType:
+                      type: Property
+                      value: 1
+                    levelId:
+                      type: Property
+                      value: 0
+                    zoneId:
+                      type: Property
+                      value: B
+                    wheelChairAccessible:
+                      type: Property
+                      value: 1
+                    openingHoursSpecification:
+                      type: object
+                      value:
+                      - dayOfWeek: Monday, Tuesday, Wednesday, Thursday, Friday
+                        opens: 07:00:00
+                        closes: '22:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: Saturday
+                        opens: 08:00:00
+                        closes: '23:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: Sunday
+                        opens: '8:00:30'
+                        closes: '21:00:00'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                      - dayOfWeek: PublicHolidays
+                        opens: '8:00:00'
+                        closes: '21:00:30'
+                        validFrom: '2021-01-01T00:00:00'
+                        validThrough: '2021-12-31T23:59:59'
+                    owner:
+                      type: Property
+                      value:
+                      - Street furniture Urbain & Retail
+                    contractingAuthority:
+                      type: Property
+                      value: MNCA - Metropole Nice Cote d'Azur
+                    contractingCompany:
+                      type: Property
+                      value: Régie Ligne d'Azur
+                    contactPoint:
+                      type: Property
+                      value:
+                        url: www.lignesdazur.com
+                    webSite:
+                      type: Property
+                      value: https://tramway.nice.fr/Plan-Station-L02-AP-T2.pdf
+                    installationMode:
+                      type: Property
+                      value: ground
+                    dimension:
+                      type: Property
+                      value:
+                        length: 300
+                        width: 25
+                        thickness: 6.35
+                    inventory:
+                      type: Property
+                      value:
+                        nbOfIOPoint: 2
+                        nbOfLane: 1
+                        nbOfPlatform: 1
+                        PlatformType:
+                        - lateral
+                    stationConnected:
+                      type: Property
+                      value:
+                      - stationType: tram
+                        linesConnected:
+                          type: Property
+                          value:
+                          - Tram 2 - CADAM / Nikaia
+                          - Tram 3 - Saint Isidore / Stade Allianz Riviera
+                      - stationType: train
+                        linesConnected:
+                          type: Property
+                          value:
+                          - Gare SNCF Nice Saint Augustin (600m)
+                      - stationType: bus
+                        linesConnected:
+                          type: Property
+                          value:
+                          - L20 - Giono / Les Pugets
+                          - L20 - Centre Commercial St Isidore
+                          - L21 - Le Gué / Polygone Riviera
+                          - L54 - Centre Commercial Cap 3000 - St Jeannet
+                          - L90 - La Bolline
+                          - 91 Auron
+                          - L92 - Isola 2000
+                    services:
+                      type: Property
+                      value:
+                        purchaseDevice:
+                          type: Property
+                          value: true
+                        interactiveDevice:
+                          type: Property
+                          value: true
+                        timetableDevice:
+                          type: Property
+                          value: true
+                        voiceDevice:
+                          type: Property
+                          value: true
+                        informationBoardDevice:
+                          type: Property
+                          value: true
+                        messageDevice:
+                          type: Property
+                          value: false
+                        shelters:
+                          type: Property
+                          value: true
+                        restBench:
+                          type: Property
+                          value: false
+                        emergencyPhone:
+                          type: Property
+                          value: false
+                        videoSurveillance:
+                          type: Property
+                          value: true
+                        defibrillator:
+                          type: Property
+                          value: false
+                        wheelChairAccessible:
+                          type: Property
+                          value: true
+                    paymentAccepted:
+                      type: Property
+                      value:
+                      - Cash
+                      - CreditCard
+                    currencyAccepted:
+                      type: Property
+                      value:
+                      - EUR
+                    constructionDate:
+                      type: DateTime
+                      value: '2016-19-08'
+                    commissioningDate:
+                      type: DateTime
+                      value: '2018-09-15'
+                    architect:
+                      type: Property
+                      value: Nice Architecture
+                    'featuredArtist ':
+                      type: Property
+                      value:
+                      - Leopold
+                      - De Renaiss
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    TransportStation:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/TransportStation/model.yaml#/TransportStation

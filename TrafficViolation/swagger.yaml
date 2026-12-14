@@ -1,52 +1,101 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    TrafficViolation: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/TrafficViolation/model.yaml#/TrafficViolation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/TrafficViolation/swagger.yaml
 info:
-  description:  |
-    A Data Model for Traffic Violations registered and E-Challans generated in Cities.
   title: TrafficViolation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - TrafficViolation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/TrafficViolation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/TrafficViolation/examples/example-normalized.jsonld"
+  description: A Data Model for Traffic Violations registered and E-Challans generated in Cities.
+  version: 0.0.1
+externalDocs:
+  description: TrafficViolation data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/TrafficViolation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getTrafficViolationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - TrafficViolation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/TrafficViolation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/TrafficViolation/examples/example.jsonld'
+                  value:
+                  - id: ngsi-ld:Trafficviolation:234R:0212
+                    type: TrafficViolation
+                    amountCollected: 10500
+                    equipmentId: '4'
+                    equipmentType: Camera
+                    mediaURL: https://www.google.com/
+                    observationDateTime: '2021-03-11T15:51:02+05:30'
+                    paymentStatus: Paid
+                    reportId: '182'
+                    titleCode: '11'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/TrafficViolation/examples/example-normalized.jsonld'
+                  value:
+                  - id: ngsi-ld:Trafficviolation:234R:0212
+                    type: TrafficViolation
+                    amountCollected:
+                      type: Property
+                      value: 10500
+                    equipmentId:
+                      type: Property
+                      value: '4'
+                    equipmentType:
+                      type: Property
+                      value: Camera
+                    mediaURL:
+                      type: Property
+                      value: https://www.google.com/
+                    observationDateTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-03-11T15:51:02+05:30'
+                    paymentStatus:
+                      type: Property
+                      value: Paid
+                    reportId:
+                      type: Property
+                      value: '182'
+                    titleCode:
+                      type: Property
+                      value: '11'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    TrafficViolation:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/TrafficViolation/model.yaml#/TrafficViolation

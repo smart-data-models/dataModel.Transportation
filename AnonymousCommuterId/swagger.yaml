@@ -1,52 +1,108 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    AnonymousCommuterId: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/AnonymousCommuterId/model.yaml#/AnonymousCommuterId"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/AnonymousCommuterId/swagger.yaml
 info:
-  description:  |
-    Anonymized identifier for flow monitoring. Includes an origin and destiny property to map its path.
   title: AnonymousCommuterId
-  version: "0.0.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - AnonymousCommuterId
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/AnonymousCommuterId/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/AnonymousCommuterId/examples/example-normalized.jsonld"
+  description: Anonymized identifier for flow monitoring. Includes an origin and destiny property to map its path.
+  version: 0.0.3
+externalDocs:
+  description: AnonymousCommuterId data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/AnonymousCommuterId
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getAnonymousCommuterIdEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - AnonymousCommuterId
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/AnonymousCommuterId'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/AnonymousCommuterId/examples/example.jsonld'
+                  value:
+                  - id: ngsi-ld:HUES:001
+                    anonymizedId: D20220AC3478565F
+                    type: AnonymousCommuterId
+                    date: '2022-09-05T08:25:35.00Z'
+                    orig: City hall
+                    dest: Library
+                    source: People Monitoring
+                    algorithm: SHA1
+                    dateCreated: '2022-09-05T09:25:35.00Z'
+                    dateModified: '2022-09-12T09:25:35.00Z'
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.23161118206764
+                      - -2.844695196525928
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/AnonymousCommuterId/examples/example-normalized.jsonld'
+                  value:
+                  - id: ngsi-ld:HUES:001
+                    anonymizedId:
+                      type: Property
+                      value: D20220AC3478565F
+                    type: AnonymousCommuterId
+                    orig:
+                      type: Property
+                      value: City hall
+                    dest:
+                      type: Property
+                      value: Library
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.23161118206764
+                        - -2.844695196525928
+                    date:
+                      type: Property
+                      value: '2022-09-05T08:25:35.00Z'
+                    algorithm:
+                      type: Property
+                      value: SHA1
+                    dateCreated:
+                      type: Property
+                      value: '2022-09-05T09:25:35.00Z'
+                    dateModified:
+                      type: Property
+                      value: '2022-09-12T09:25:35.00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    AnonymousCommuterId:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/AnonymousCommuterId/model.yaml#/AnonymousCommuterId

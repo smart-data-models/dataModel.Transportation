@@ -501,139 +501,193 @@ APDSObservation:
         location:
           description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
           oneOf:
-            - bbox:
-                description: BBox of the  Point
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the Point
-                items:
-                  type: number
-                minItems: 2
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - Point
-                type: string
-            - bbox:
-                description: BBox coordinates of the LineString
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the LineString
-                items:
+            - description: Geojson reference to the item. Point
+              properties:
+                bbox:
+                  description: BBox of the  Point
                   items:
                     type: number
-                  minItems: 2
-                  type: array
-                minItems: 2
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - LineString
-                type: string
-            - bbox:
-                description: BBox coordinates of the Polygon
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the Polygon
-                items:
-                  items:
-                    items: {}
-                    minItems: 2
-                    type: array
                   minItems: 4
                   type: array
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - Polygon
-                type: string
-            - bbox:
-                description: BBox coordinates of the LineString
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the MulitPoint
-                items:
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the Point
                   items:
                     type: number
                   minItems: 2
                   type: array
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - MultiPoint
-                type: string
-            - bbox:
-                description: BBox coordinates of the LineString
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the MultiLineString
-                items:
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - Point
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON Point
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. LineString
+              properties:
+                bbox:
+                  description: BBox coordinates of the LineString
                   items:
-                    items: {}
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the LineString
+                  items:
+                    items:
+                      type: number
                     minItems: 2
                     type: array
                   minItems: 2
                   type: array
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - MultiLineString
-                type: string
-            - bbox:
-                items:
-                  type: number
-                minItems: 4
-                type: array
-              coordinates:
-                description: Coordinates of the MultiPolygon
-                items:
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - LineString
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON LineString
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. Polygon
+              properties:
+                bbox:
+                  description: BBox coordinates of the Polygon
                   items:
-                    items: {}
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the Polygon
+                  items:
+                    items:
+                      items: {}
+                      minItems: 2
+                      type: array
                     minItems: 4
                     type: array
                   type: array
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - MultiPolygon
-                type: string
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - Polygon
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON Polygon
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. MultiPoint
+              properties:
+                bbox:
+                  description: BBox coordinates of the LineString
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the MulitPoint
+                  items:
+                    items:
+                      type: number
+                    minItems: 2
+                    type: array
+                  type: array
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - MultiPoint
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON MultiPoint
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. MultiLineString
+              properties:
+                bbox:
+                  description: BBox coordinates of the LineString
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the MultiLineString
+                  items:
+                    items:
+                      items: {}
+                      minItems: 2
+                      type: array
+                    minItems: 2
+                    type: array
+                  type: array
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - MultiLineString
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON MultiLineString
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. MultiLineString
+              properties:
+                bbox:
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                coordinates:
+                  description: Coordinates of the MultiPolygon
+                  items:
+                    items:
+                      items: {}
+                      minItems: 4
+                      type: array
+                    type: array
+                  type: array
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - MultiPolygon
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON MultiPolygon
+              type: object
+              x-ngsi:
+                type: GeoProperty
           x-ngsi:
             type: GeoProperty
       type: object
@@ -835,139 +889,193 @@ APDSObservation:
         location:
           description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
           oneOf:
-            - bbox:
-                description: BBox of the  Point
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the Point
-                items:
-                  type: number
-                minItems: 2
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - Point
-                type: string
-            - bbox:
-                description: BBox coordinates of the LineString
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the LineString
-                items:
+            - description: Geojson reference to the item. Point
+              properties:
+                bbox:
+                  description: BBox of the  Point
                   items:
                     type: number
-                  minItems: 2
-                  type: array
-                minItems: 2
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - LineString
-                type: string
-            - bbox:
-                description: BBox coordinates of the Polygon
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the Polygon
-                items:
-                  items:
-                    items: {}
-                    minItems: 2
-                    type: array
                   minItems: 4
                   type: array
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - Polygon
-                type: string
-            - bbox:
-                description: BBox coordinates of the LineString
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the MulitPoint
-                items:
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the Point
                   items:
                     type: number
                   minItems: 2
                   type: array
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - MultiPoint
-                type: string
-            - bbox:
-                description: BBox coordinates of the LineString
-                items:
-                  type: number
-                minItems: 4
-                type: array
-                x-ngsi:
-                  type: Property
-              coordinates:
-                description: Coordinates of the MultiLineString
-                items:
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - Point
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON Point
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. LineString
+              properties:
+                bbox:
+                  description: BBox coordinates of the LineString
                   items:
-                    items: {}
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the LineString
+                  items:
+                    items:
+                      type: number
                     minItems: 2
                     type: array
                   minItems: 2
                   type: array
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - MultiLineString
-                type: string
-            - bbox:
-                items:
-                  type: number
-                minItems: 4
-                type: array
-              coordinates:
-                description: Coordinates of the MultiPolygon
-                items:
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - LineString
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON LineString
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. Polygon
+              properties:
+                bbox:
+                  description: BBox coordinates of the Polygon
                   items:
-                    items: {}
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the Polygon
+                  items:
+                    items:
+                      items: {}
+                      minItems: 2
+                      type: array
                     minItems: 4
                     type: array
                   type: array
-                type: array
-                x-ngsi:
-                  type: Property
-              type:
-                enum:
-                  - MultiPolygon
-                type: string
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - Polygon
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON Polygon
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. MultiPoint
+              properties:
+                bbox:
+                  description: BBox coordinates of the LineString
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the MulitPoint
+                  items:
+                    items:
+                      type: number
+                    minItems: 2
+                    type: array
+                  type: array
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - MultiPoint
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON MultiPoint
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. MultiLineString
+              properties:
+                bbox:
+                  description: BBox coordinates of the LineString
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the MultiLineString
+                  items:
+                    items:
+                      items: {}
+                      minItems: 2
+                      type: array
+                    minItems: 2
+                    type: array
+                  type: array
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - MultiLineString
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON MultiLineString
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. MultiLineString
+              properties:
+                bbox:
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                coordinates:
+                  description: Coordinates of the MultiPolygon
+                  items:
+                    items:
+                      items: {}
+                      minItems: 4
+                      type: array
+                    type: array
+                  type: array
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - MultiPolygon
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON MultiPolygon
+              type: object
+              x-ngsi:
+                type: GeoProperty
           x-ngsi:
             type: GeoProperty
       type: object

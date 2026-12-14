@@ -1,52 +1,101 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/ElectricVehicleMobility/swagger.yaml
+info:
+  title: ElectricVehicleMobility
+  description: Daily observation of electric vehicle mobility patterns aggregated by location, vehicle brand, and geographic region.
+  version: 0.0.1
+externalDocs:
+  description: ElectricVehicleMobility data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/ElectricVehicleMobility
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getElectricVehicleMobilityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ElectricVehicleMobility
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ElectricVehicleMobility'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/ElectricVehicleMobility/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricVehicleMobility:PT:OUTROS-GDPR:OUTROS-GDPR:20251215
+                    type: ElectricVehicleMobility
+                    dateObserved: '2025-12-15'
+                    region: Outros - GDPR
+                    district: Outros - GDPR
+                    municipality: Outros - GDPR
+                    locationCode: Outros - GDPR
+                    deviceBrand: Outros - GDPR
+                    averageDistanceKm: ''
+                    n: 26
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Transportation/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/ElectricVehicleMobility/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ElectricVehicleMobility:PT:OUTROS-GDPR:OUTROS-GDPR:20251215
+                    type: ElectricVehicleMobility
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': Date
+                        '@value': '2025-12-15'
+                    region:
+                      type: Property
+                      value: Outros - GDPR
+                    district:
+                      type: Property
+                      value: Outros - GDPR
+                    municipality:
+                      type: Property
+                      value: Outros - GDPR
+                    locationCode:
+                      type: Property
+                      value: Outros - GDPR
+                    deviceBrand:
+                      type: Property
+                      value: Outros - GDPR
+                    averageDistanceKm:
+                      type: Property
+                      value: ''
+                    n:
+                      type: Property
+                      value: 26
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Transportation/context.jsonld
 components:
   schemas:
     ElectricVehicleMobility:
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/ElectricVehicleMobility/model.yaml#ElectricVehicleMobility"
-info:
-  description: |
-    Daily observation of electric vehicle mobility patterns aggregated by location, vehicle brand, and geographic region.
-  title: ElectricVehicleMobility
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ElectricVehicleMobility
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/ElectricVehicleMobility/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/ElectricVehicleMobility/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/ElectricVehicleMobility/model.yaml#/ElectricVehicleMobility

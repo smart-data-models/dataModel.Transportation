@@ -1,52 +1,93 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    RestrictionException: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/RestrictionException/model.yaml#/RestrictionException"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/RestrictionException/swagger.yaml
 info:
-  description:  |
-    A Restriction Exception represents a particular case that specialise restriction reported in a Restricted Traffic Areas; for instance it could describe particular permissions applied to specific kind vehicles
   title: RestrictionException
-  version: "0.1.0"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - RestrictionException
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/RestrictionException/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/RestrictionException/examples/example-normalized.jsonld"
+  description: A Restriction Exception represents a particular case that specialise restriction reported in a Restricted Traffic Areas; for instance it could describe particular permissions applied to specific kind vehicles
+  version: 0.1.0
+externalDocs:
+  description: RestrictionException data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/RestrictionException
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getRestrictionExceptionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - RestrictionException
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/RestrictionException'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/RestrictionException/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RestrictedTrafficArea:Milan:RestrictionException:GeoJson:ds51-1
+                    type: RestrictionException
+                    allowedVehicleType:
+                    - dieselCarEuro6
+                    - petrolCarEuro6
+                    exceptionValidityHours: Tu,Th 16:00-20:00
+                    name: Corso Concordia Area
+                    refRestrictedTrafficArea: urn:ngsi-ld:RestrictedTrafficArea:Milan:RestrictedTrafficAreas:GeoJson:ds51-1
+                    refVehicleModel:
+                    - vehicle:VehicleModel:modelName-1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/RestrictionException/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RestrictedTrafficArea:Milan:RestrictionException:GeoJson:ds51-1
+                    type: RestrictionException
+                    name:
+                      type: string
+                      value: Corso Concordia Area
+                    allowedVehicleType:
+                      type: array
+                      value:
+                      - dieselCarEuro6
+                      - petrolCarEuro6
+                    exceptionValidityHours:
+                      type: string
+                      value: Tu,Th 16:00-20:00
+                    refVehicleModel:
+                      type: array
+                      value:
+                      - vehicle:VehicleModel:modelName-1
+                    refRestrictedTrafficArea:
+                      type: string
+                      value: urn:ngsi-ld:RestrictedTrafficArea:Milan:RestrictedTrafficAreas:GeoJson:ds51-1
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    RestrictionException:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/RestrictionException/model.yaml#/RestrictionException

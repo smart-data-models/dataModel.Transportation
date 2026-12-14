@@ -1,52 +1,153 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    FleetVehicleStatus: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/FleetVehicleStatus/model.yaml#/FleetVehicleStatus"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/FleetVehicleStatus/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of the status of a generic fleet vehicle. This entity is primarily associated with the vertical segment of the transport and logistics but may also be used many other related IoT applications.
   title: FleetVehicleStatus
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - FleetVehicleStatus
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/FleetVehicleStatus/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/FleetVehicleStatus/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of the status of a generic fleet vehicle. This entity is primarily associated with the vertical segment of the transport and logistics but may also be used many other related IoT applications.
+  version: 0.0.1
+externalDocs:
+  description: FleetVehicleStatus data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/FleetVehicleStatus
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getFleetVehicleStatusEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - FleetVehicleStatus
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/FleetVehicleStatus'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/FleetVehicleStatus/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FleetVehicleStatus:16ea1c5c-5aa6-11e8-8144-4b82063ca31c
+                    type: FleetVehicleStatus
+                    battery: 0.81
+                    bearing: 80
+                    currentOperative:
+                      givenName: John Smith
+                      jobTitle: Ambulance Operator
+                    currentStatus: finished
+                    dataProvider: https://provider.example.com
+                    fleetVehicle: urn:ngsi-ld:FleetVehicle:84c6a3a8-5aa6-11e8-bedc-27e105edd16f
+                    fleetVehicleOperation: urn:ngsi-ld:FleetVehicleOperation:a4f0a07a-5aa6-11e8-b70f-4b9d36e53d7b
+                    inRestrictedArea: true
+                    lastFuellingAmount: 95
+                    lastKnownPosition:
+                      type: Point
+                      coordinates:
+                      - -104.99404
+                      - 39.75621
+                    lastKnownPositionUpdatedAt: '2016-08-28T10:18:16Z'
+                    mileageFromOdometer: 18756
+                    restFuelAmount: 28
+                    source: https://source.example.com
+                    speed: 60
+                    unitCode: KMH
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/FleetVehicleStatus/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:FleetVehicleStatus:16ea1c5c-5aa6-11e8-8144-4b82063ca31c
+                    type: FleetVehicleStatus
+                    battery:
+                      type: Property
+                      value: 0.81
+                      observedAt: '2016-08-22T10:18:16Z'
+                    bearing:
+                      type: Property
+                      value: 80
+                      unitCode: DD
+                      observedAt: '2016-08-22T10:18:16Z'
+                    currentOperative:
+                      type: Property
+                      value:
+                        givenName: John Smith
+                        jobTitle: Ambulance Operator
+                    currentStatus:
+                      type: Property
+                      value: finished
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    fleetVehicle:
+                      type: Relationship
+                      object: urn:ngsi-ld:FleetVehicle:84c6a3a8-5aa6-11e8-bedc-27e105edd16f
+                    fleetVehicleOperation:
+                      type: Relationship
+                      object: urn:ngsi-ld:FleetVehicleOperation:a4f0a07a-5aa6-11e8-b70f-4b9d36e53d7b
+                    inRestrictedArea:
+                      type: Property
+                      value: true
+                    lastFuellingAmount:
+                      type: Property
+                      value: 95
+                      unitCode: LTR
+                      observedAt: '2016-08-22T10:18:16Z'
+                    lastKnownPosition:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -104.99404
+                        - 39.75621
+                    lastKnownPositionUpdatedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-28T10:18:16Z'
+                    mileageFromOdometer:
+                      type: Property
+                      value: 18756
+                      unitCode: SMI
+                      observedAt: '2016-08-22T10:18:16Z'
+                    restFuelAmount:
+                      type: Property
+                      value: 28
+                      unitCode: LTR
+                      observedAt: '2016-08-22T10:18:16Z'
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    speed:
+                      type: Property
+                      value: 60
+                      unitCode: KMH
+                      observedAt: '2016-08-22T10:18:16Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    FleetVehicleStatus:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/FleetVehicleStatus/model.yaml#/FleetVehicleStatus

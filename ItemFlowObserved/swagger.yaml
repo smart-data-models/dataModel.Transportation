@@ -1,52 +1,186 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ItemFlowObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/ItemFlowObserved/model.yaml#/ItemFlowObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/ItemFlowObserved/swagger.yaml
 info:
-  description:  |
-    The data model intended to measure an observation linked to the movement of an item at a certain location and over a given period. This Data Model proposes an evolution of two Data Model by merging them and integrating all the attributes of the initial version of [TrafficFlowObserved] and [CrowFlowObserved] and by extension any type of item that we want to analyze the movements. Attributes `vehicleType` and `vehicleSubType` are removed from the initial data Model in order to become generic `itemType` and `itemSubType` of possible values. (people, Type of vehicle, Type of boat, Type of plane, ...).
   title: ItemFlowObserved
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ItemFlowObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/ItemFlowObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/ItemFlowObserved/examples/example-normalized.jsonld"
+  description: The data model intended to measure an observation linked to the movement of an item at a certain location and over a given period. This Data Model proposes an evolution of two Data Model by merging them and integrating all the attributes of the initial version of [TrafficFlowObserved] and [CrowFlowObserved] and by extension any type of item that we want to analyze the movements. Attributes `vehicleType` and `vehicleSubType` are removed from the initial data Model in order to become generic `itemType` and `itemSubType` of possible values. (people, Type of vehicle, Type of boat, Type of plane, ...).
+  version: 0.0.2
+externalDocs:
+  description: ItemFlowObserved data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/ItemFlowObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getItemFlowObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ItemFlowObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ItemFlowObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/ItemFlowObserved/examples/example.jsonld'
+                  value:
+                  - id: itemFlowObserved:BFO-NCE-MNCA-SP-001
+                    type: ItemFlowObserved
+                    address:
+                      addressCountry: FR
+                      addressLocality: Nice
+                      streetAddress: Port Lympia
+                    areaServed: Nice Harbor
+                    averageGapDistance: 35.28
+                    averageHeadwayTime: 156
+                    averageLength: 7.44
+                    averageSpeed: 2.7
+                    congested: false
+                    dateObserved: '2020-03-20T16:30:00Z'
+                    dateObservedFrom: '2020-03-20T16:30:00Z'
+                    dateObservedTo: '2020-03-20T22:30:00Z'
+                    description: Boat Flow Observed from Nice Harbor.
+                    intensity: 12
+                    itemSubType: monoHull
+                    itemType: yacht
+                    laneDirection: outbound
+                    laneId: 1
+                    location:
+                      coordinates:
+                      - 7.196545
+                      - 43.664809
+                      type: Point
+                    maxSpeed: 3.8
+                    minSpeed: 2.6
+                    name: BFO-NCE-MNCA-SP-001
+                    occupancy: 0.1562
+                    refDevice: Device:BFO-NCE-MNCA-SP-001-Dev-02
+                    reverseLane: false
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/ItemFlowObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: FlowObserved:BFO-NCE-MNCA-SP-001
+                    type: ItemFlowObserved
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Port Lympia
+                        addressLocality: Nice
+                        addressCountry: FR
+                    areaServed:
+                      type: Property
+                      value: Nice Harbor
+                    averageGapDistance:
+                      type: Property
+                      value: 35.28
+                      unitCode: MTR
+                    averageHeadwayTime:
+                      type: Property
+                      value: 156
+                      unitCode: SEC
+                    averageLength:
+                      type: Property
+                      value: 7.44
+                      unitCode: MTR
+                    averageSpeed:
+                      type: Property
+                      value: 2.7
+                      unitCode: KNT
+                    congested:
+                      type: Property
+                      value: false
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-03-20T16:30:00Z'
+                    dateObservedFrom:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-03-20T16:30:00Z'
+                    dateObservedTo:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-03-20T22:30:00Z'
+                    description:
+                      type: Property
+                      value: Boat Flow Observed from Nice Harbor.
+                    intensity:
+                      type: Property
+                      value: 12
+                    itemSubType:
+                      type: Property
+                      value: monoHull
+                    itemType:
+                      type: Property
+                      value: yatching
+                    laneDirection:
+                      type: Property
+                      value: outbound
+                    laneId:
+                      type: Property
+                      value: 1
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 7.196545
+                        - 43.664809
+                    maxSpeed:
+                      type: Property
+                      value: 3.8
+                      unitCode: KNT
+                    minSpeed:
+                      type: Property
+                      value: 2.6
+                      unitCode: KNT
+                    name:
+                      type: Property
+                      value: BFO-NCE-MNCA-SP-001
+                    occupancy:
+                      type: Property
+                      value: 0.1562
+                    refDevice:
+                      type: Relationship
+                      object: urn:ngsi-ld:Device:BFO-NCE-MNCA-SP-001-Dev-02
+                    reverseLane:
+                      type: Property
+                      value: false
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+components:
+  schemas:
+    ItemFlowObserved:
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/ItemFlowObserved/model.yaml#/ItemFlowObserved

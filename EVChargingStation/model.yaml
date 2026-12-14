@@ -17,7 +17,7 @@ EVChargingStation:
         type: string
       minItems: 1
       type: array
-      uniqueItems: yes
+      uniqueItems: true
       x-ngsi:
         model: https://schema.org/Text
         type: Property
@@ -88,7 +88,7 @@ EVChargingStation:
         type: string
       minItems: 1
       type: array
-      uniqueItems: yes
+      uniqueItems: true
       x-ngsi:
         model: http://schema.org/Text
         type: Property
@@ -142,7 +142,7 @@ EVChargingStation:
         type: string
       minItems: 1
       type: array
-      uniqueItems: yes
+      uniqueItems: true
       x-ngsi:
         model: https://schema.org/Text
         type: Property
@@ -589,7 +589,7 @@ EVChargingStation:
         type: string
       minItems: 1
       type: array
-      uniqueItems: yes
+      uniqueItems: true
       x-ngsi:
         model: http://schema.org/Text
         type: Property

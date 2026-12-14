@@ -1,52 +1,155 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Transportation/OriginDestinationFlow/swagger.yaml
+info:
+  title: OriginDestinationFlow
+  description: Hourly observation of visitor movement flows between origin and destination municipalities, segmented by nationality. Each entity represents the flow count between two locations during a specific hour.
+  version: 0.0.1
+externalDocs:
+  description: OriginDestinationFlow data model
+  url: https://github.com/smart-data-models/dataModel.Transportation/tree/master/OriginDestinationFlow
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOriginDestinationFlowEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OriginDestinationFlow
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OriginDestinationFlow'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/OriginDestinationFlow/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OriginDestinationFlow:PT:0602:0406:DE:20241231T10
+                    type: OriginDestinationFlow
+                    dateObserved: '2024-12-31T10:00:00.00Z'
+                    aggregationDateType: hourly
+                    hour: 10
+                    originLocationCode: '0602'
+                    originLocationName: Coimbra
+                    destinationLocationCode: '0406'
+                    destinationLocationName: Figueira da Foz
+                    nationality: DE
+                    nationalityName: Germany
+                    flowCount: 145
+                    flowType: tourism
+                    countryCode: PT
+                    originLocation:
+                      type: Point
+                      coordinates:
+                      - -8.4103
+                      - 40.2033
+                    destinationLocation:
+                      type: Point
+                      coordinates:
+                      - -8.8618
+                      - 40.1508
+                    description: Hourly visitor flow from Coimbra to Figueira da Foz (German tourists) on 2024-12-31 at 10:00-11:00
+                    source: MobilityDataPlatform
+                    dateCreated: '2024-12-31T11:00:00.00Z'
+                    dateModified: '2024-12-31T11:00:00.00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Transportation/OriginDestinationFlow/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OriginDestinationFlow:PT:CO0101:CO0102:DE:20241231T10
+                    type: OriginDestinationFlow
+                    dateObserved:
+                      type: Property
+                      value: '2024-12-31T10:30:00.00Z'
+                    aggregationDateType:
+                      type: Property
+                      value: hourly
+                    hour:
+                      type: Property
+                      value: 10
+                    originLocationCode:
+                      type: Property
+                      value: CO0101
+                    originLocationName:
+                      type: Property
+                      value: Coimbra
+                    destinationLocationCode:
+                      type: Property
+                      value: CO0102
+                    destinationLocationName:
+                      type: Property
+                      value: Figueira da Foz
+                    nationality:
+                      type: Property
+                      value: DE
+                    nationalityName:
+                      type: Property
+                      value: Germany
+                    flowCount:
+                      type: Property
+                      value: 145
+                    flowType:
+                      type: Property
+                      value: tourism
+                    countryCode:
+                      type: Property
+                      value: PT
+                    originLocation:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -8.4103
+                        - 40.2033
+                    destinationLocation:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -8.8618
+                        - 40.1508
+                    description:
+                      type: Property
+                      value: Hourly visitor flow from Coimbra to Figueira da Foz (German tourists) on 2024-12-31 at 10:00-11:00
+                    source:
+                      type: Property
+                      value: MobilityDataPlatform
+                    dateCreated:
+                      type: Property
+                      value: '2024-12-31T11:00:00.00Z'
+                    dateModified:
+                      type: Property
+                      value: '2024-12-31T11:00:00.00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Transportation/master/context.jsonld
 components:
   schemas:
     OriginDestinationFlow:
-      $ref: "https://smart-data-models.github.io/dataModel.Transportation/OriginDestinationFlow/model.yaml#OriginDestinationFlow"
-info:
-  description: |
-    Hourly observation of visitor movement flows between origin and destination municipalities, segmented by nationality. Each entity represents the flow count between two locations during a specific hour.
-  title: OriginDestinationFlow
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OriginDestinationFlow
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/OriginDestinationFlow/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Transportation/OriginDestinationFlow/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.Transportation/OriginDestinationFlow/model.yaml#/OriginDestinationFlow
