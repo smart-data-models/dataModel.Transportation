@@ -7,7 +7,7 @@ Version: 0.0.3
 Anonymized identifier for flow monitoring. Includes an origin and destiny property to map its path.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Transportation/AnonymousCommuterId/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Transportation/AnonymousCommuterId/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Transportation/blob/master/AnonymousCommuterId/doc/spec.md)
 

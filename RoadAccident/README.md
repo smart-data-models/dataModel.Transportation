@@ -7,7 +7,7 @@ Version: 0.0.1
 A road accident description with causes and aftermath. First version developed in Synchronicity project
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Transportation/RoadAccident/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Transportation/RoadAccident/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Transportation/blob/master/RoadAccident/doc/spec.md)
 
